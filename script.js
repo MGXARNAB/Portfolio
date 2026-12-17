@@ -101,8 +101,8 @@
         description:
           "Single-file open-source weather app powered by Open-Meteo. Clean forecasts, zero trackers, and no build step required.",
         tags: ["HTML", "CSS", "JavaScript", "Open-Meteo"],
-        repo: "",
-        live: "",
+        repo: "https://github.com/MGXARNAB/SkyBound",
+        live: "https://mgxarnab.github.io/SkyBound/",
       },
       {
         title: "Smooth UPI",
@@ -111,16 +111,6 @@
         description:
           "Offline UPI QR code generator built to run locally in any mobile or desktop browser without third-party servers.",
         tags: ["JavaScript", "QR", "Offline"],
-        repo: "",
-        live: "",
-      },
-      {
-        title: "ZENEX Device Monitor",
-        category: "tools",
-        badge: "Termux API",
-        description:
-          "Single-file Python Flask backend and dashboard for exposing non-rooted Android telemetry over a local network via Termux.",
-        tags: ["Python", "Flask", "Termux"],
         repo: "",
         live: "",
       },
@@ -202,6 +192,23 @@
     return `data:image/svg+xml,${svg}`;
   }
 
+  /* ── Auto Desktop Detection ───────────────────────────────────────────── */
+  const root = document.documentElement;
+  const mqDesktop = matchMedia("(min-width: 960px)");
+
+  function syncLayoutMode() {
+    root.dataset.layout = mqDesktop.matches ? "desktop" : "mobile";
+  }
+
+  function initDesktopDetection() {
+    syncLayoutMode();
+    if (mqDesktop.addEventListener) {
+      mqDesktop.addEventListener("change", syncLayoutMode);
+    } else if (mqDesktop.addListener) {
+      mqDesktop.addListener(syncLayoutMode);
+    }
+  }
+
   /* ── Scroll-Reveal Observer ───────────────────────────────────────────── */
   let revealObs = null;
   if (!reduceMotion.matches && "IntersectionObserver" in window) {
@@ -258,7 +265,8 @@
   function setAvatarImage(src) {
     const img = $("githubAvatar");
     img.alt = `${CONFIG.name} GitHub avatar`;
-    img.onload = () => {
+
+    const handleLoaded = () => {
       img.classList.add("loaded");
       if (src.startsWith("https://")) {
         const fav = $("faviconLink");
@@ -275,12 +283,18 @@
         }
       }
     };
+
+    img.onload = handleLoaded;
     img.onerror = () => {
       img.onerror = null;
       img.src = avatarFallbackDataUri(CONFIG.name);
       img.classList.add("loaded");
     };
     img.src = src;
+
+    if (img.complete && img.naturalWidth > 0) {
+      handleLoaded();
+    }
   }
 
   async function fetchJsonCached(key, url) {
@@ -461,8 +475,10 @@
 
       if (immediate) {
         requestAnimationFrame(() => {
-          card.classList.add("in-view");
-          setTimeout(() => card.classList.add("settled"), 680);
+          requestAnimationFrame(() => {
+            card.classList.add("in-view");
+            setTimeout(() => card.classList.add("settled"), 680);
+          });
         });
       }
     });
@@ -583,7 +599,6 @@
   }
 
   /* ── Theme, Color Seed & AMOLED Controls ──────────────────────────────── */
-  const root = document.documentElement;
   const mqLight = matchMedia("(prefers-color-scheme: light)");
 
   function savePrefs(patch) {
@@ -668,7 +683,7 @@
       syncThemeUI();
     });
 
-    mqLight.addEventListener("change", () => {
+    const onSystemThemeChange = () => {
       try {
         const p = JSON.parse(localStorage.getItem(PREF_KEY) || "{}");
         if (!p.theme || p.theme === "auto") {
@@ -676,7 +691,12 @@
           syncThemeUI();
         }
       } catch {}
-    });
+    };
+    if (mqLight.addEventListener) {
+      mqLight.addEventListener("change", onSystemThemeChange);
+    } else if (mqLight.addListener) {
+      mqLight.addListener(onSystemThemeChange);
+    }
   }
 
   /* ── Interactions ─────────────────────────────────────────────────────── */
@@ -730,35 +750,12 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    // Desktop nav scrollspy
-    const setActiveNav = (secId) => {
-      document.querySelectorAll("[data-sec]").forEach((el) => {
-        el.classList.toggle("active", el.dataset.sec === secId);
-      });
-    };
-    const sections = ["top", "skills", "projects", "connect"].map((id) => $(id)).filter(Boolean);
-    if ("IntersectionObserver" in window) {
-      const navObs = new IntersectionObserver(
-        (entries) => {
-          const visible = entries
-            .filter((e) => e.isIntersecting)
-            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-          if (visible) setActiveNav(visible.target.id);
-        },
-        { rootMargin: "-20% 0px -55% 0px", threshold: [0.1, 0.4] }
-      );
-      sections.forEach((s) => navObs.observe(s));
-    }
-    document.querySelectorAll("[data-sec]").forEach((link) => {
-      link.addEventListener("click", () => setActiveNav(link.dataset.sec));
-    });
-
     // Pointer-origin M3 ink ripple
     document.addEventListener(
       "pointerdown",
       (e) => {
         if (reduceMotion.matches || e.button > 0) return;
-        const el = e.target.closest(".m3-btn, .icon-btn, .filter-chip, .proj-link, .nav-pill, .repo-card, .copy-chip, .m3-fab");
+        const el = e.target.closest(".m3-btn, .icon-btn, .filter-chip, .proj-link, .repo-card, .copy-chip, .m3-fab");
         if (!el) return;
         const r = el.getBoundingClientRect();
         const sz = Math.hypot(r.width, r.height) * 2.1;
@@ -775,6 +772,7 @@
   }
 
   /* ── Boot ─────────────────────────────────────────────────────────────── */
+  initDesktopDetection();
   hydrateProfile();
   renderSkills();
   renderProjects("all", false);
