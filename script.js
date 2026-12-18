@@ -101,10 +101,10 @@
       {
         title: "Smooth Pay",
         category: "web",
-        badge: "Offline Tool",
+        badge: "Online Tool",
         description:
-          "Offline payment QR code generator built to run locally in any mobile or desktop browser without third-party servers.",
-        tags: ["JavaScript", "QR", "Offline"],
+          "Online payment QR code generator built to run locally in any mobile or desktop browser.",
+        tags: ["JavaScript", "QR", "Online"],
         repo: "https://github.com/MGXARNAB/Smooth-Pay",
         live: "https://mgxarnab.github.io/Smooth-Pay/",
       },
