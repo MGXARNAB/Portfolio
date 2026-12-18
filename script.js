@@ -1,11 +1,7 @@
 (() => {
   "use strict";
 
-  /* ========================================================================
-     PORTFOLIO CONFIG — Paste your GitHub link and customize below
-     ======================================================================== */
   const CONFIG = {
-    // Paste your GitHub profile URL here (avatar, stats & repos load automatically)
     githubUrl: "https://github.com/MGXARNAB",
     fetchGithubRepos: true,
 
@@ -18,10 +14,9 @@
     links: {
       telegram: "https://t.me/mgxarnab",
       instagram: "https://instagram.com/aosp_arnab",
-      email: "",
+      email: "mgxarnab@gmail.com",
     },
 
-    // Top skills — rendered directly beside their official CDN logo (zero pills)
     skills: [
       {
         name: "Android Modding",
@@ -81,7 +76,6 @@
       { name: "English", detail: "Fluent" },
     ],
 
-    // Curated projects (categories: "android", "web", "tools")
     projects: [
       {
         title: "Boot Animation Builder",
@@ -105,14 +99,14 @@
         live: "https://mgxarnab.github.io/SkyBound/",
       },
       {
-        title: "Smooth UPI",
+        title: "Smooth Pay",
         category: "web",
         badge: "Offline Tool",
         description:
-          "Offline UPI QR code generator built to run locally in any mobile or desktop browser without third-party servers.",
+          "Offline payment QR code generator built to run locally in any mobile or desktop browser without third-party servers.",
         tags: ["JavaScript", "QR", "Offline"],
-        repo: "",
-        live: "",
+        repo: "https://github.com/MGXARNAB/Smooth-Pay",
+        live: "https://mgxarnab.github.io/Smooth-Pay/",
       },
       {
         title: "PrivateScanner",
@@ -155,7 +149,6 @@
     ],
   };
 
-  /* ── Helpers ──────────────────────────────────────────────────────────── */
   const $ = (id) => document.getElementById(id);
   const PREF_KEY = "m3_portfolio_prefs_v5";
   const GH_CACHE_TTL = 15 * 60 * 1000;
@@ -192,24 +185,6 @@
     return `data:image/svg+xml,${svg}`;
   }
 
-  /* ── Auto Desktop Detection ───────────────────────────────────────────── */
-  const root = document.documentElement;
-  const mqDesktop = matchMedia("(min-width: 960px)");
-
-  function syncLayoutMode() {
-    root.dataset.layout = mqDesktop.matches ? "desktop" : "mobile";
-  }
-
-  function initDesktopDetection() {
-    syncLayoutMode();
-    if (mqDesktop.addEventListener) {
-      mqDesktop.addEventListener("change", syncLayoutMode);
-    } else if (mqDesktop.addListener) {
-      mqDesktop.addListener(syncLayoutMode);
-    }
-  }
-
-  /* ── Scroll-Reveal Observer ───────────────────────────────────────────── */
   let revealObs = null;
   if (!reduceMotion.matches && "IntersectionObserver" in window) {
     revealObs = new IntersectionObserver(
@@ -233,7 +208,6 @@
     });
   }
 
-  /* ── Profile & GitHub Fetch ───────────────────────────────────────────── */
   const ghUser = parseGithubUsername(CONFIG.githubUrl);
   const ghProfileUrl = ghUser ? `https://github.com/${ghUser}` : safeUrl(CONFIG.githubUrl);
 
@@ -265,8 +239,7 @@
   function setAvatarImage(src) {
     const img = $("githubAvatar");
     img.alt = `${CONFIG.name} GitHub avatar`;
-
-    const handleLoaded = () => {
+    img.onload = () => {
       img.classList.add("loaded");
       if (src.startsWith("https://")) {
         const fav = $("faviconLink");
@@ -283,18 +256,12 @@
         }
       }
     };
-
-    img.onload = handleLoaded;
     img.onerror = () => {
       img.onerror = null;
       img.src = avatarFallbackDataUri(CONFIG.name);
       img.classList.add("loaded");
     };
     img.src = src;
-
-    if (img.complete && img.naturalWidth > 0) {
-      handleLoaded();
-    }
   }
 
   async function fetchJsonCached(key, url) {
@@ -351,7 +318,6 @@
     }
   }
 
-  /* ── 01 · Top Skills with CDN Logos (Zero Pills) & Spoken Languages ───── */
   function renderSkills() {
     const grid = $("skillsGrid");
     grid.innerHTML = "";
@@ -410,7 +376,6 @@
     });
   }
 
-  /* ── 02 · Projects (Minimalist Cards & Pills) ─────────────────────────── */
   function renderProjects(filter = "all", immediate = false) {
     const grid = $("projectsGrid");
     grid.innerHTML = "";
@@ -475,10 +440,8 @@
 
       if (immediate) {
         requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            card.classList.add("in-view");
-            setTimeout(() => card.classList.add("settled"), 680);
-          });
+          card.classList.add("in-view");
+          setTimeout(() => card.classList.add("settled"), 680);
         });
       }
     });
@@ -486,7 +449,6 @@
     if (!immediate) observeReveals(grid);
   }
 
-  /* ── 03 · Live GitHub Repositories ────────────────────────────────────── */
   function renderGithubRepos(repos) {
     const clean = repos.filter((r) => !r.fork && !r.archived).slice(0, 6);
     if (!clean.length) return;
@@ -537,7 +499,6 @@
     observeReveals(sec);
   }
 
-  /* ── 04 · Focus Areas & 05 · Connect Links ────────────────────────────── */
   function renderFocusAndSocials() {
     const fg = $("focusGrid");
     fg.innerHTML = "";
@@ -598,7 +559,7 @@
     }
   }
 
-  /* ── Theme, Color Seed & AMOLED Controls ──────────────────────────────── */
+  const root = document.documentElement;
   const mqLight = matchMedia("(prefers-color-scheme: light)");
 
   function savePrefs(patch) {
@@ -683,7 +644,7 @@
       syncThemeUI();
     });
 
-    const onSystemThemeChange = () => {
+    mqLight.addEventListener("change", () => {
       try {
         const p = JSON.parse(localStorage.getItem(PREF_KEY) || "{}");
         if (!p.theme || p.theme === "auto") {
@@ -691,15 +652,9 @@
           syncThemeUI();
         }
       } catch {}
-    };
-    if (mqLight.addEventListener) {
-      mqLight.addEventListener("change", onSystemThemeChange);
-    } else if (mqLight.addListener) {
-      mqLight.addListener(onSystemThemeChange);
-    }
+    });
   }
 
-  /* ── Interactions ─────────────────────────────────────────────────────── */
   function initInteractions() {
     const scrollTopClean = (e) => {
       if (e) e.preventDefault();
@@ -736,7 +691,6 @@
       $("avatarStage").dataset.shape = shapes[shapeIdx];
     });
 
-    // Back-to-Top FAB visibility
     const fab = $("backTopBtn");
     let ticking = false;
     const onScroll = () => {
@@ -750,12 +704,33 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    // Pointer-origin M3 ink ripple
+    const setActiveNav = (secId) => {
+      document.querySelectorAll("[data-sec]").forEach((el) => {
+        el.classList.toggle("active", el.dataset.sec === secId);
+      });
+    };
+    const sections = ["top", "skills", "projects", "connect"].map((id) => $(id)).filter(Boolean);
+    if ("IntersectionObserver" in window) {
+      const navObs = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible) setActiveNav(visible.target.id);
+        },
+        { rootMargin: "-20% 0px -55% 0px", threshold: [0.1, 0.4] }
+      );
+      sections.forEach((s) => navObs.observe(s));
+    }
+    document.querySelectorAll("[data-sec]").forEach((link) => {
+      link.addEventListener("click", () => setActiveNav(link.dataset.sec));
+    });
+
     document.addEventListener(
       "pointerdown",
       (e) => {
         if (reduceMotion.matches || e.button > 0) return;
-        const el = e.target.closest(".m3-btn, .icon-btn, .filter-chip, .proj-link, .repo-card, .copy-chip, .m3-fab");
+        const el = e.target.closest(".m3-btn, .icon-btn, .filter-chip, .proj-link, .nav-pill, .repo-card, .copy-chip, .m3-fab");
         if (!el) return;
         const r = el.getBoundingClientRect();
         const sz = Math.hypot(r.width, r.height) * 2.1;
@@ -771,8 +746,6 @@
     );
   }
 
-  /* ── Boot ─────────────────────────────────────────────────────────────── */
-  initDesktopDetection();
   hydrateProfile();
   renderSkills();
   renderProjects("all", false);

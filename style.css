@@ -1,9 +1,3 @@
-/* ==========================================================================
-   Pure Material 3 Expressive Portfolio (v6 — Adaptive Desktop & Mobile)
-   Classic M3 Expressive tonal theme · Auto desktop two-pane layout
-   Clean top bar (no nav) · Orbiting DP ring · Spatial & Effects springs
-   ========================================================================== */
-
 :root {
   --font-sans: "Plus Jakarta Sans", "Google Sans Flex", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -37,7 +31,6 @@
   }
 }
 
-/* ── Classic M3 Expressive Surface Ladders (Base Defaults) ──────────────── */
 [data-theme="dark"] {
   --surface: #141218;
   --surface-lowest: #0e0c12;
@@ -68,7 +61,6 @@
   --shadow-2: 0 14px 30px rgba(24, 18, 42, 0.12);
 }
 
-/* ── Full Dynamic Color Seeds (Accents + Matching Tonal Surfaces) ───────── */
 [data-accent="violet"][data-theme="dark"] {
   --surface: #141218; --surface-lowest: #0e0c12; --surface-low: #1b1921;
   --surface-container: #211f28; --surface-high: #2b2834; --surface-highest: #363342;
@@ -172,7 +164,6 @@
   --tertiary: #50663b; --tertiary-container: #d3ecb7; --on-tertiary-container: #102003;
 }
 
-/* ── AMOLED Pure Black Overrides (Per-Seed Subtle Container Tints) ──────── */
 [data-theme="dark"][data-amoled="true"] {
   --surface: #000000;
   --surface-lowest: #000000;
@@ -203,7 +194,6 @@
   --outline-var: #362d22;
 }
 
-/* ── Reset & Base ───────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -239,7 +229,6 @@ button { font-family: inherit; }
   stroke-linejoin: round;
 }
 
-/* ── Scroll-Reveal Spatial Spring Entrance ──────────────────────────────── */
 .reveal {
   opacity: 0;
   transform: translate3d(0, 24px, 0) scale(0.97);
@@ -260,7 +249,6 @@ button { font-family: inherit; }
   transition-delay: 0ms;
 }
 
-/* Pointer-origin M3 Ink Ripple */
 .m3-rip {
   position: absolute;
   border-radius: 50%;
@@ -276,11 +264,10 @@ button { font-family: inherit; }
   100% { transform: scale(1); opacity: 0; }
 }
 
-/* ── Floating Pill Top App Bar (Clean — No Nav Links) ───────────────────── */
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 40;
   background: transparent;
   padding: 12px 20px 6px;
   padding-top: calc(12px + env(safe-area-inset-top));
@@ -335,6 +322,30 @@ button { font-family: inherit; }
 }
 .brand-handle { font-size: 15px; color: var(--on-surface); }
 
+.desk-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: var(--surface-container);
+  border: 1px solid var(--outline-var);
+}
+
+.nav-pill {
+  position: relative;
+  overflow: hidden;
+  padding: 7px 16px;
+  border-radius: var(--r-pill);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--on-surface-var);
+  transition: color var(--t-fx-fast) var(--ease-effects), background var(--t-fx-fast) var(--ease-effects), border-radius var(--t-fast) var(--spring-fast), transform var(--t-fast) var(--spring-fast);
+}
+.nav-pill:hover { color: var(--on-surface); background: var(--surface-high); }
+.nav-pill.active { background: var(--primary-container); color: var(--on-primary-container); }
+.nav-pill:active { transform: scale(0.95); border-radius: var(--r-sm); }
+
 .topbar-controls {
   display: flex;
   align-items: center;
@@ -364,7 +375,6 @@ button { font-family: inherit; }
   border-radius: 14px;
 }
 
-/* Color Seed Popover */
 .popover-anchor { position: relative; }
 .popover {
   position: absolute;
@@ -450,7 +460,6 @@ button { font-family: inherit; }
 .m3-switch input:checked + .sw-track { background: var(--primary); border-color: var(--primary); }
 .m3-switch input:checked + .sw-track .sw-thumb { width: 20px; height: 20px; background: var(--on-primary); transform: translate3d(18px, -50%, 0); }
 
-/* ── Main Container & Content Stream ────────────────────────────────────── */
 .container {
   max-width: var(--max-w);
   margin: 0 auto;
@@ -460,14 +469,6 @@ button { font-family: inherit; }
   gap: 48px;
 }
 
-.content-stream {
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
-  min-width: 0;
-}
-
-/* ── Centered Hero Card (Mobile) / Sticky Profile Sidebar (Desktop) ─────── */
 .hero {
   display: flex;
   flex-direction: column;
@@ -487,7 +488,6 @@ button { font-family: inherit; }
   box-shadow: var(--shadow-1);
 }
 
-/* Orbiting 12-lobe Scalloped DP */
 .avatar-stage {
   position: relative;
   width: 212px;
@@ -618,7 +618,6 @@ button { font-family: inherit; }
   font-weight: 500;
 }
 
-/* M3 Expressive Buttons */
 .btn-group {
   margin-top: 8px;
   display: inline-flex;
@@ -655,7 +654,15 @@ button { font-family: inherit; }
 .m3-btn.text { height: 38px; padding: 0 14px; background: transparent; color: var(--primary); }
 .m3-btn.text:hover { background: var(--surface-container); }
 
-/* Quote Card */
+@media (min-width: 641px) {
+  .btn-group { gap: 6px; }
+  .btn-group .m3-btn:first-child { border-radius: var(--r-pill) 12px 12px var(--r-pill); }
+  .btn-group .m3-btn:not(:first-child):not(:last-child) { border-radius: 12px; }
+  .btn-group .m3-btn:last-child { border-radius: 12px var(--r-pill) var(--r-pill) 12px; }
+  .btn-group .m3-btn:hover { border-radius: var(--r-pill); }
+  .btn-group .m3-btn:active { border-radius: 14px; }
+}
+
 .quote-card {
   margin: 0;
   background: var(--surface-container);
@@ -685,7 +692,6 @@ button { font-family: inherit; }
   letter-spacing: -0.01em;
 }
 
-/* ── Section Headers ────────────────────────────────────────────────────── */
 .section {
   display: flex;
   flex-direction: column;
@@ -718,7 +724,6 @@ button { font-family: inherit; }
   line-height: 1.15;
 }
 
-/* ── 01 · Top Skills Sheet (CDN Logos Beside Names — ZERO Pills!) ───────── */
 .skills-sheet {
   background: var(--surface-low);
   border: 1px solid var(--outline-var);
@@ -794,7 +799,6 @@ button { font-family: inherit; }
   text-overflow: ellipsis;
 }
 
-/* Spoken Languages Divider Row inside Skills Sheet */
 .lang-row {
   display: flex;
   align-items: center;
@@ -838,7 +842,6 @@ button { font-family: inherit; }
   color: var(--on-surface-var);
 }
 
-/* ── 02 · Projects (Minimalist Pills + Clean Bento Cards) ───────────────── */
 .filter-group {
   display: flex;
   flex-wrap: wrap;
@@ -908,7 +911,6 @@ button { font-family: inherit; }
   gap: 12px;
 }
 
-/* Minimalist project category pill */
 .proj-badge {
   display: inline-flex;
   align-items: center;
@@ -968,7 +970,6 @@ button { font-family: inherit; }
   max-width: 72ch;
 }
 
-/* Minimalist project tech pills */
 .tag-row {
   margin-top: auto;
   padding-top: 4px;
@@ -990,7 +991,6 @@ button { font-family: inherit; }
   background: var(--surface-low);
 }
 
-/* ── 03 · Live GitHub Repo Grid ─────────────────────────────────────────── */
 .repo-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1050,7 +1050,6 @@ button { font-family: inherit; }
 }
 .repo-foot span { display: inline-flex; align-items: center; gap: 4px; }
 
-/* ── 04 · Focus Areas Grid ──────────────────────────────────────────────── */
 .focus-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1094,7 +1093,6 @@ button { font-family: inherit; }
   line-height: 1.55;
 }
 
-/* ── 05 · Connect Card & Footer ─────────────────────────────────────────── */
 .connect-card {
   background: var(--surface-container);
   border: 1px solid var(--outline-var);
@@ -1134,7 +1132,6 @@ button { font-family: inherit; }
 }
 .footer-meta { font-family: var(--font-mono); font-size: 12px; }
 
-/* ── Expressive Back-to-Top FAB & Snackbar ──────────────────────────────── */
 .m3-fab {
   position: fixed;
   right: 20px;
@@ -1181,129 +1178,10 @@ button { font-family: inherit; }
 }
 .snackbar.show { opacity: 1; transform: translate3d(-50%, 0, 0); }
 
-/* ── Auto-Detected Desktop Two-Pane Layout (>= 960px / data-layout="desktop") ─ */
-[data-layout="desktop"] {
-  --max-w: 1240px;
-}
-
-@media (min-width: 960px) {
-  :root {
-    --max-w: 1240px;
-  }
-
-  .topbar {
-    padding: 16px 28px 8px;
-  }
-
-  .container {
-    display: grid;
-    grid-template-columns: 356px minmax(0, 1fr);
-    align-items: start;
-    gap: 28px 34px;
-    padding: 20px 28px 72px;
-  }
-
-  .hero {
-    position: sticky;
-    top: 86px;
-    max-height: calc(100vh - 102px);
-    overflow-y: auto;
-    scrollbar-width: none;
-    gap: 14px;
-    padding-bottom: 4px;
-  }
-  .hero::-webkit-scrollbar {
-    display: none;
-  }
-
-  .hero-card {
-    padding: 32px 26px 28px;
-    gap: 14px;
-  }
-
-  .avatar-stage {
-    width: 176px;
-    height: 176px;
-  }
-
-  .avatar-frame {
-    width: 144px;
-    height: 144px;
-  }
-
-  .display-title {
-    font-size: 2.75rem;
-  }
-
-  .hero-lead {
-    font-size: 0.96rem;
-    line-height: 1.5;
-  }
-
-  .btn-group {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 6px;
-  }
-  .btn-group .m3-btn {
-    padding: 0 14px;
-    height: 42px;
-    font-size: 13.5px;
-  }
-  .btn-group .m3-btn:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  .quote-card {
-    padding: 16px 18px;
-    gap: 12px;
-    align-items: flex-start;
-  }
-  .quote-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 12px;
-  }
-  .quote-text {
-    font-size: 0.9rem;
-    line-height: 1.48;
-  }
-
-  .content-stream {
-    gap: 44px;
-  }
-
-  .skills-grid {
-    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-  }
-
-  .repo-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .footer {
-    padding: 24px 28px calc(24px + env(safe-area-inset-bottom));
-  }
-}
-
-@media (min-width: 1220px) {
-  .container {
-    grid-template-columns: 372px minmax(0, 1fr);
-    gap: 32px 40px;
-  }
-
-  .repo-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* ── Tablet & Mobile Responsive ─────────────────────────────────────────── */
-@media (max-width: 959px) {
+@media (max-width: 860px) {
   .topbar { padding: 10px 16px 4px; padding-top: calc(10px + env(safe-area-inset-top)); }
+  .desk-nav { display: none; }
   .container { padding: 20px 16px 48px; gap: 40px; }
-  .content-stream { gap: 40px; }
   .hero-card { padding: 30px 22px 28px; gap: 15px; }
   .avatar-stage { width: 178px; height: 178px; }
   .avatar-frame { width: 146px; height: 146px; }
