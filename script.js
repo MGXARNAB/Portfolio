@@ -7,9 +7,9 @@
 
     name: "Arnab",
     handle: "@mgxarnab",
-    tagline: "Building lightweight Android tools, offline web apps, and Linux utilities.",
-    quote: "Build it fast, make it work offline, and never ship bloat you wouldn't run on your own device.",
-    bio: "I build open-source tools for Android modding, custom ROMs, Linux, and the web — clean, lightweight, and built to stay useful offline.",
+    tagline: "Android modding tools, web apps, and Linux utilities.",
+    quote: "Build it fast, make it useful, and never ship bloat.",
+    bio: "Open-source tools for Android modding, custom ROMs, Linux, and the web.",
 
     links: {
       telegram: "https://t.me/mgxarnab",
@@ -25,7 +25,7 @@
       },
       {
         name: "HTML",
-        note: "Semantic structure",
+        note: "Semantic markup",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
       },
       {
@@ -35,12 +35,12 @@
       },
       {
         name: "JavaScript",
-        note: "Offline-first web apps",
+        note: "WebRTC · ES Modules",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
       },
       {
         name: "Python",
-        note: "Flask · CLI utilities",
+        note: "Flask · Stdlib servers",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
       },
       {
@@ -56,7 +56,7 @@
       },
       {
         name: "Linux",
-        note: "Mint · Arch · Termux",
+        note: "Mint · Termux",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg",
       },
       {
@@ -78,12 +78,21 @@
 
     projects: [
       {
+        title: "DirectDrop",
+        category: "tools",
+        badge: "P2P & LAN",
+        description:
+          "Serverless file sharing over WebRTC with X25519 + AES-256-GCM encryption, plus a zero-dependency Python 3 server for fast local Wi-Fi transfers.",
+        tags: ["WebRTC", "JavaScript", "Python", "E2EE", "GPL-3.0"],
+        repo: "https://github.com/MGXARNAB/DirectDrop",
+        live: "https://mgxarnab.github.io/DirectDrop/",
+      },
+      {
         title: "Boot Animation Builder",
         category: "android",
-        badge: "Featured",
-        featured: true,
+        badge: "Android",
         description:
-          "Material 3 Expressive studio for building, previewing, and packaging verified KernelSU, KernelSU Next, Magisk, and APatch boot animation modules. Ships as a Flask + FFmpeg desktop app and a standalone browser edition.",
+          "Build, preview, and package KernelSU, KernelSU Next, Magisk, and APatch boot animation modules. Ships as a Flask + FFmpeg desktop app and a browser edition.",
         tags: ["Python", "Flask", "FFmpeg", "JavaScript", "GPL-3.0"],
         repo: "https://github.com/MGXARNAB/Boot-Animation-Builder",
         live: "https://mgxarnab.github.io/Boot-Animation-Builder/web-edition/",
@@ -93,7 +102,7 @@
         category: "web",
         badge: "Web App",
         description:
-          "Single-file open-source weather app powered by Open-Meteo. Clean forecasts, zero trackers, and no build step required.",
+          "Lightweight open-source weather app powered by Open-Meteo with frosted glass UI and zero trackers.",
         tags: ["HTML", "CSS", "JavaScript", "Open-Meteo"],
         repo: "https://github.com/MGXARNAB/SkyBound",
         live: "https://mgxarnab.github.io/SkyBound/",
@@ -101,60 +110,34 @@
       {
         title: "Smooth Pay",
         category: "web",
-        badge: "Online Tool",
+        badge: "Web Tool",
         description:
-          "Online payment QR code generator built to run locally in any mobile or desktop browser.",
-        tags: ["JavaScript", "QR", "Online"],
+          "Browser-based payment QR code generator that runs locally on mobile and desktop.",
+        tags: ["HTML", "CSS", "JavaScript", "QR"],
         repo: "https://github.com/MGXARNAB/Smooth-Pay",
         live: "https://mgxarnab.github.io/Smooth-Pay/",
-      },
-      {
-        title: "PrivateScanner",
-        category: "tools",
-        badge: "Privacy",
-        description:
-          "Local offline QR code scanner and XML parser built with jsQR. Processes scans entirely on-device.",
-        tags: ["JavaScript", "jsQR", "Offline"],
-        repo: "",
-        live: "",
-      },
-      {
-        title: "THE NERDY BOOK",
-        category: "android",
-        badge: "Handbook",
-        description:
-          "10-chapter technical reference covering Android partitions, MediaTek BROM/Preloader mechanics, bootloader unlocking, vbmeta patching, and mtkclient unbricking.",
-        tags: ["Android Modding", "MediaTek", "mtkclient"],
-        repo: "",
-        live: "",
-      },
-    ],
-
-    focusAreas: [
-      {
-        icon: "phone",
-        title: "Android Modding",
-        summary: "Custom ROM testing, KernelSU Next modules, systemless boot animations, ADB/Fastboot, and MediaTek unbricking.",
-      },
-      {
-        icon: "layers",
-        title: "Web & UI",
-        summary: "Pure Material 3 Expressive interfaces and portable single-file apps that work cleanly offline.",
-      },
-      {
-        icon: "terminal",
-        title: "Python, Shell & Linux",
-        summary: "Terminal-first automation scripts, Flask backends, FFmpeg pipelines, and FOSS Linux setups.",
       },
     ],
   };
 
   const $ = (id) => document.getElementById(id);
+  const SVG_NS = "http://www.w3.org/2000/svg";
   const PREF_KEY = "m3_portfolio_prefs_v5";
   const GH_CACHE_TTL = 15 * 60 * 1000;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-  const icon = (name) => `<svg class="ic" aria-hidden="true"><use href="#i-${name}" /></svg>`;
+  const repoStarsMap = new Map();
+  let currentFilter = "all";
+
+  function makeIcon(name) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "ic");
+    svg.setAttribute("aria-hidden", "true");
+    const use = document.createElementNS(SVG_NS, "use");
+    use.setAttribute("href", `#i-${name}`);
+    svg.appendChild(use);
+    return svg;
+  }
 
   function parseGithubUsername(input) {
     const raw = String(input || "").trim();
@@ -168,6 +151,15 @@
   function safeUrl(u) {
     const s = String(u || "").trim();
     return /^https?:\/\//i.test(s) ? s : "";
+  }
+
+  function normalizeRepoKey(url) {
+    const m = String(url || "").trim().match(/github\.com\/([^/?#]+\/[^/?#]+)/i);
+    return m ? m[1].replace(/\.git$/i, "").toLowerCase() : "";
+  }
+
+  function getLinkedProjects() {
+    return (CONFIG.projects || []).filter((p) => Boolean(safeUrl(p.repo) || safeUrl(p.live)));
   }
 
   let snackTimer = null;
@@ -194,10 +186,10 @@
           const el = entry.target;
           el.classList.add("in-view");
           revealObs.unobserve(el);
-          setTimeout(() => el.classList.add("settled"), 820);
+          setTimeout(() => el.classList.add("settled"), 760);
         });
       },
-      { rootMargin: "0px 0px -7% 0px", threshold: 0.05 }
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 }
     );
   }
 
@@ -212,7 +204,7 @@
   const ghProfileUrl = ghUser ? `https://github.com/${ghUser}` : safeUrl(CONFIG.githubUrl);
 
   function hydrateProfile() {
-    document.title = `${CONFIG.name} — ${CONFIG.handle}`;
+    document.title = `${CONFIG.name} · ${CONFIG.handle}`;
     $("brandBadge").textContent = (CONFIG.name[0] || "A").toUpperCase();
     $("brandHandle").textContent = CONFIG.handle;
     $("handleChipText").textContent = CONFIG.handle;
@@ -225,8 +217,11 @@
     if (ghProfileUrl) {
       $("heroGithubBtn").href = ghProfileUrl;
       $("allReposLink").href = `${ghProfileUrl}?tab=repositories`;
+      $("footerRepoLink").href = ghProfileUrl;
+      $("footerRepoLink").textContent = `github.com/${ghUser}`;
     } else {
       $("heroGithubBtn").classList.add("hidden");
+      $("footerRepoLink").classList.add("hidden");
     }
 
     const tgUrl = safeUrl(CONFIG.links.telegram);
@@ -248,10 +243,13 @@
         if (badge) {
           const dp = document.createElement("img");
           dp.src = src;
-          dp.alt = `${CONFIG.name} avatar`;
+          dp.alt = "";
           dp.width = 36;
           dp.height = 36;
           dp.decoding = "async";
+          dp.onerror = () => {
+            badge.textContent = (CONFIG.name[0] || "A").toUpperCase();
+          };
           badge.replaceChildren(dp);
         }
       }
@@ -282,6 +280,13 @@
     return data;
   }
 
+  function setStatPill(el, count, singular, plural) {
+    el.replaceChildren();
+    const strong = document.createElement("strong");
+    strong.textContent = String(count);
+    el.append(strong, document.createTextNode(` ${count === 1 ? singular : plural}`));
+  }
+
   async function loadGithubAvatarAndData() {
     if (!ghUser) {
       setAvatarImage(avatarFallbackDataUri(CONFIG.name));
@@ -296,10 +301,8 @@
         `https://api.github.com/users/${encodeURIComponent(ghUser)}`
       );
       if (user && typeof user.public_repos === "number") {
-        const repos = user.public_repos;
-        const followers = user.followers ?? 0;
-        $("statRepos").innerHTML = `<strong>${repos}</strong> ${repos === 1 ? "repo" : "repos"}`;
-        $("statFollowers").innerHTML = `<strong>${followers}</strong> ${followers === 1 ? "follower" : "followers"}`;
+        setStatPill($("statRepos"), user.public_repos, "repo", "repos");
+        setStatPill($("statFollowers"), user.followers ?? 0, "follower", "followers");
         $("ghStats").classList.remove("hidden");
       }
       if (user && user.avatar_url && !$("githubAvatar").classList.contains("loaded")) {
@@ -311,21 +314,27 @@
       try {
         const repos = await fetchJsonCached(
           `gh_repos_${ghUser}`,
-          `https://api.github.com/users/${encodeURIComponent(ghUser)}/repos?sort=updated&per_page=12`
+          `https://api.github.com/users/${encodeURIComponent(ghUser)}/repos?sort=updated&per_page=20`
         );
-        if (Array.isArray(repos)) renderGithubRepos(repos);
+        if (Array.isArray(repos)) {
+          repos.forEach((r) => {
+            if (r.full_name) repoStarsMap.set(r.full_name.toLowerCase(), r.stargazers_count || 0);
+          });
+          updateProjectStarBadges();
+          renderGithubRepos(repos);
+        }
       } catch {}
     }
   }
 
   function renderSkills() {
     const grid = $("skillsGrid");
-    grid.innerHTML = "";
+    grid.replaceChildren();
 
     (CONFIG.skills || []).forEach((sk, idx) => {
       const row = document.createElement("div");
       row.className = "skill-row reveal";
-      row.style.setProperty("--delay", `${Math.min(idx * 35, 280)}ms`);
+      row.style.setProperty("--delay", `${Math.min(idx * 30, 240)}ms`);
 
       const img = document.createElement("img");
       img.className = "skill-logo" + (sk.monoInvert ? " mono-invert" : "");
@@ -362,7 +371,7 @@
     });
 
     const langWrap = $("spokenLanguages");
-    langWrap.innerHTML = "";
+    langWrap.replaceChildren();
     (CONFIG.spokenLanguages || []).forEach((lang) => {
       const item = document.createElement("span");
       item.className = "lang-item";
@@ -376,23 +385,56 @@
     });
   }
 
-  function renderProjects(filter = "all", immediate = false) {
+  function syncFilterChips() {
+    const projects = getLinkedProjects();
+    const counts = { all: projects.length };
+    projects.forEach((p) => {
+      counts[p.category] = (counts[p.category] || 0) + 1;
+    });
+
+    document.querySelectorAll("#filterGroup .filter-chip").forEach((btn) => {
+      const cat = btn.dataset.filter;
+      const hasItems = (counts[cat] || 0) > 0;
+      btn.classList.toggle("hidden", !hasItems);
+    });
+  }
+
+  function renderProjects(filter = "all", animateSwitch = false) {
+    currentFilter = filter;
     const grid = $("projectsGrid");
-    grid.innerHTML = "";
-    const items = CONFIG.projects.filter((p) => filter === "all" || p.category === filter);
+    grid.replaceChildren();
+
+    const items = getLinkedProjects().filter((p) => filter === "all" || p.category === filter);
 
     items.forEach((p, idx) => {
       const card = document.createElement("article");
-      card.className = "proj-card reveal" + (p.featured && filter === "all" ? " featured" : "");
-      card.style.setProperty("--delay", `${Math.min(idx * 50, 240)}ms`);
+      card.className = animateSwitch ? "proj-card card-enter" : "proj-card reveal";
+      card.style.setProperty("--delay", `${Math.min(idx * 45, 200)}ms`);
+
+      const repoKey = normalizeRepoKey(p.repo);
+      if (repoKey) card.dataset.repoKey = repoKey;
 
       const top = document.createElement("div");
       top.className = "proj-top";
 
+      const metaLeft = document.createElement("div");
+      metaLeft.className = "proj-meta-left";
+
       const badge = document.createElement("span");
       badge.className = "proj-badge";
       badge.textContent = p.badge || p.category;
-      top.appendChild(badge);
+      metaLeft.appendChild(badge);
+
+      const starCount = repoKey ? repoStarsMap.get(repoKey) : 0;
+      if (starCount > 0) {
+        const starBadge = document.createElement("span");
+        starBadge.className = "proj-stars";
+        const countEl = document.createElement("span");
+        countEl.textContent = String(starCount);
+        starBadge.append(makeIcon("star"), countEl);
+        metaLeft.appendChild(starBadge);
+      }
+      top.appendChild(metaLeft);
 
       const links = document.createElement("div");
       links.className = "proj-links";
@@ -404,16 +446,20 @@
         a.href = repoUrl;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.innerHTML = `${icon("github")}<span>Code</span>`;
+        const lbl = document.createElement("span");
+        lbl.textContent = "Code";
+        a.append(makeIcon("github"), lbl);
         links.appendChild(a);
       }
       if (liveUrl) {
         const a = document.createElement("a");
-        a.className = "proj-link";
+        a.className = "proj-link proj-link--live";
         a.href = liveUrl;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.innerHTML = `<span>Live</span>${icon("arrow-up-right")}`;
+        const lbl = document.createElement("span");
+        lbl.textContent = "Live";
+        a.append(lbl, makeIcon("arrow-up-right"));
         links.appendChild(a);
       }
       if (links.childElementCount) top.appendChild(links);
@@ -437,28 +483,48 @@
 
       card.append(top, title, desc, tags);
       grid.appendChild(card);
-
-      if (immediate) {
-        requestAnimationFrame(() => {
-          card.classList.add("in-view");
-          setTimeout(() => card.classList.add("settled"), 680);
-        });
-      }
     });
 
-    if (!immediate) observeReveals(grid);
+    if (!animateSwitch) observeReveals(grid);
+  }
+
+  function updateProjectStarBadges() {
+    document.querySelectorAll("#projectsGrid .proj-card[data-repo-key]").forEach((card) => {
+      const count = repoStarsMap.get(card.dataset.repoKey) || 0;
+      if (count <= 0) return;
+      const metaLeft = card.querySelector(".proj-meta-left");
+      if (!metaLeft || metaLeft.querySelector(".proj-stars")) return;
+      const starBadge = document.createElement("span");
+      starBadge.className = "proj-stars";
+      const countEl = document.createElement("span");
+      countEl.textContent = String(count);
+      starBadge.append(makeIcon("star"), countEl);
+      metaLeft.appendChild(starBadge);
+    });
   }
 
   function renderGithubRepos(repos) {
-    const clean = repos.filter((r) => !r.fork && !r.archived).slice(0, 6);
-    if (!clean.length) return;
+    const listedKeys = new Set(getLinkedProjects().map((p) => normalizeRepoKey(p.repo)).filter(Boolean));
+    const userLower = ghUser.toLowerCase();
+
+    const extra = repos
+      .filter((r) => {
+        if (r.fork || r.archived) return false;
+        const nameLower = String(r.name || "").toLowerCase();
+        if (nameLower === userLower || nameLower === `${userLower}.github.io`) return false;
+        const fullKey = String(r.full_name || "").toLowerCase();
+        return !listedKeys.has(fullKey);
+      })
+      .slice(0, 6);
+
+    if (!extra.length) return;
 
     const grid = $("repoGrid");
-    grid.innerHTML = "";
-    clean.forEach((r, idx) => {
+    grid.replaceChildren();
+    extra.forEach((r, idx) => {
       const a = document.createElement("a");
       a.className = "repo-card reveal";
-      a.style.setProperty("--delay", `${Math.min(idx * 50, 220)}ms`);
+      a.style.setProperty("--delay", `${Math.min(idx * 45, 200)}ms`);
       a.href = safeUrl(r.html_url) || ghProfileUrl;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
@@ -468,12 +534,11 @@
       const name = document.createElement("span");
       name.className = "repo-name";
       name.textContent = r.name;
-      head.appendChild(name);
-      head.insertAdjacentHTML("beforeend", icon("arrow-up-right"));
+      head.append(name, makeIcon("arrow-up-right"));
 
       const desc = document.createElement("p");
       desc.className = "repo-desc";
-      desc.textContent = r.description || "Open-source repository on GitHub.";
+      desc.textContent = r.description || "GitHub repository";
 
       const foot = document.createElement("div");
       foot.className = "repo-foot";
@@ -483,53 +548,38 @@
         foot.appendChild(lang);
       }
       const stars = document.createElement("span");
-      stars.innerHTML = `${icon("star")}<span>${r.stargazers_count || 0}</span>`;
-      const forks = document.createElement("span");
-      forks.innerHTML = `${icon("fork")}<span>${r.forks_count || 0}</span>`;
-      foot.append(stars, forks);
+      const starNum = document.createElement("span");
+      starNum.textContent = String(r.stargazers_count || 0);
+      stars.append(makeIcon("star"), starNum);
 
+      const forks = document.createElement("span");
+      const forkNum = document.createElement("span");
+      forkNum.textContent = String(r.forks_count || 0);
+      forks.append(makeIcon("fork"), forkNum);
+
+      foot.append(stars, forks);
       a.append(head, desc, foot);
       grid.appendChild(a);
     });
 
     const sec = $("githubSection");
     sec.classList.remove("hidden");
-    $("focusKicker").textContent = "04 · Areas";
-    $("connectKicker").textContent = "05 · Links";
     observeReveals(sec);
   }
 
-  function renderFocusAndSocials() {
-    const fg = $("focusGrid");
-    fg.innerHTML = "";
-    (CONFIG.focusAreas || []).forEach((area, idx) => {
-      const card = document.createElement("article");
-      card.className = "focus-card reveal";
-      card.style.setProperty("--delay", `${idx * 65}ms`);
-
-      const icWrap = document.createElement("div");
-      icWrap.className = "focus-icon";
-      icWrap.innerHTML = icon(area.icon || "terminal");
-
-      const h3 = document.createElement("h3");
-      h3.textContent = area.title;
-
-      const p = document.createElement("p");
-      p.textContent = area.summary;
-
-      card.append(icWrap, h3, p);
-      fg.appendChild(card);
-    });
-
+  function renderSocials() {
     const wrap = $("socialLinks");
-    wrap.innerHTML = "";
+    wrap.replaceChildren();
+
     const addLink = (href, icName, label, variant = "tonal") => {
       const a = document.createElement("a");
       a.className = `m3-btn ${variant}`;
       a.href = href;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-      a.innerHTML = `${icon(icName)}<span>${label}</span>`;
+      const span = document.createElement("span");
+      span.textContent = label;
+      a.append(makeIcon(icName), span);
       wrap.appendChild(a);
     };
 
@@ -546,15 +596,17 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "m3-btn outlined";
-      btn.innerHTML = `${icon("copy")}<span>Copy email</span>`;
-      btn.onclick = async () => {
+      const span = document.createElement("span");
+      span.textContent = "Copy email";
+      btn.append(makeIcon("copy"), span);
+      btn.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(CONFIG.links.email);
           showToast("Email copied");
         } catch {
           location.href = `mailto:${CONFIG.links.email}`;
         }
-      };
+      });
       wrap.appendChild(btn);
     }
   }
@@ -573,10 +625,14 @@
     const isDark = root.dataset.theme === "dark";
     $("iconSun").classList.toggle("hidden", !isDark);
     $("iconMoon").classList.toggle("hidden", isDark);
-    $("amoledToggle").checked = root.dataset.amoled === "true";
+    $("amoledToggle").checked = isDark && root.dataset.amoled === "true";
+
     document.querySelectorAll(".swatch").forEach((s) => {
-      s.classList.toggle("active", s.dataset.accent === root.dataset.accent);
+      const active = s.dataset.accent === root.dataset.accent;
+      s.classList.toggle("active", active);
+      s.setAttribute("aria-checked", String(active));
     });
+
     const bg = getComputedStyle(root).getPropertyValue("--surface").trim();
     if (bg) $("themeColorMeta").content = bg;
   }
@@ -597,6 +653,7 @@
     const setMenu = (open) => {
       palMenu.classList.toggle("open", open);
       palMenu.setAttribute("aria-hidden", String(!open));
+      palMenu.inert = !open;
       palBtn.setAttribute("aria-expanded", String(open));
     };
 
@@ -656,13 +713,22 @@
   }
 
   function initInteractions() {
+    const setActiveNav = (secId) => {
+      document.querySelectorAll("[data-sec]").forEach((el) => {
+        el.classList.toggle("active", el.dataset.sec === secId);
+      });
+    };
+
     const scrollTopClean = (e) => {
       if (e) e.preventDefault();
       window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+      setActiveNav("home");
       if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     };
+
     $("brandLink").addEventListener("click", scrollTopClean);
     $("backTopBtn").addEventListener("click", scrollTopClean);
+    document.querySelector('[data-sec="home"]')?.addEventListener("click", scrollTopClean);
 
     $("handleChip").addEventListener("click", async () => {
       try {
@@ -675,6 +741,7 @@
 
     document.querySelectorAll("#filterGroup .filter-chip").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (btn.dataset.filter === currentFilter) return;
         document.querySelectorAll("#filterGroup .filter-chip").forEach((b) => {
           const on = b === btn;
           b.classList.toggle("active", on);
@@ -697,22 +764,23 @@
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
-        fab.classList.toggle("show", window.scrollY > 300);
+        const y = window.scrollY;
+        fab.classList.toggle("show", y > 300);
+        if (y < 140) setActiveNav("home");
         ticking = false;
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    const setActiveNav = (secId) => {
-      document.querySelectorAll("[data-sec]").forEach((el) => {
-        el.classList.toggle("active", el.dataset.sec === secId);
-      });
-    };
-    const sections = ["top", "skills", "projects", "connect"].map((id) => $(id)).filter(Boolean);
+    const sections = ["home", "skills", "projects", "connect"].map((id) => $(id)).filter(Boolean);
     if ("IntersectionObserver" in window) {
       const navObs = new IntersectionObserver(
         (entries) => {
+          if (window.scrollY < 140) {
+            setActiveNav("home");
+            return;
+          }
           const visible = entries
             .filter((e) => e.isIntersecting)
             .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
@@ -722,7 +790,8 @@
       );
       sections.forEach((s) => navObs.observe(s));
     }
-    document.querySelectorAll("[data-sec]").forEach((link) => {
+
+    document.querySelectorAll("[data-sec]:not([data-sec='home'])").forEach((link) => {
       link.addEventListener("click", () => setActiveNav(link.dataset.sec));
     });
 
@@ -748,8 +817,9 @@
 
   hydrateProfile();
   renderSkills();
+  syncFilterChips();
   renderProjects("all", false);
-  renderFocusAndSocials();
+  renderSocials();
   initThemeControls();
   initInteractions();
   observeReveals(document);
