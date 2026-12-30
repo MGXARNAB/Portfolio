@@ -72,7 +72,7 @@
     ],
 
     spokenLanguages: [
-      { name: "Bengali", detail: "বাংলা · Native" },
+      { name: "Bengali", detail: "বাংল঄1�7 · Native" },
       { name: "English", detail: "Fluent" },
     ],
 
@@ -82,8 +82,8 @@
         category: "tools",
         badge: "P2P & LAN",
         description:
-          "Serverless file sharing over WebRTC with X25519 + AES-256-GCM encryption, plus a zero-dependency Python 3 server for fast local Wi-Fi transfers.",
-        tags: ["WebRTC", "JavaScript", "Python", "E2EE", "GPL-3.0"],
+          "Serverless file sharing over local network, plus a zero-dependency Python 3 server for fast local Wi-Fi transfers.",
+        tags: ["Lan", "JavaScript", "Python", "Fast", "GPL-3.0"],
         repo: "https://github.com/MGXARNAB/DirectDrop",
         live: "https://mgxarnab.github.io/DirectDrop/",
       },
